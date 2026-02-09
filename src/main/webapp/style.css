@@ -1,0 +1,175 @@
+/* Variables de color de Laura */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --success-color: #27ae60;
+    --bg-color: #f4f7f6;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+}
+
+.app-container {
+    display: flex;
+}
+
+/* Sidebar Estilo Pet Stock */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: var(--primary-color);
+    color: white;
+    position: fixed;
+}
+
+.sidebar-header {
+    padding: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    border-bottom: 1px solid #34495e;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-links li {
+    padding: 15px 20px;
+    cursor: pointer;
+}
+
+.nav-links li.active {
+    background-color: var(--accent-color);
+}
+
+/* Contenido Principal */
+.main-content {
+    margin-left: 250px;
+    padding: 40px;
+    width: 100%;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.icon-add {
+    color: var(--success-color);
+    margin-left: 5px;
+    font-size: 1.2em;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Estilo Domicilio */
+.domicilio-box {
+    margin: 20px 0;
+    padding: 15px;
+    background: #e7f3fe;
+    border-left: 5px solid var(--accent-color);
+}
+
+.domicilio-fields {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    background: white;
+}
+
+legend {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* SECCIÓN DE BOTONES */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.btn-submit {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-print {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-reset {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-submit, .btn-print, .btn-reset {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.form-actions i {
+    margin-right: 8px;
+}
+
+/* Efectos Hover */
+.btn-submit:hover { background-color: #219150; transform: translateY(-2px); }
+.btn-print:hover { background-color: #1a252f; transform: translateY(-2px); }
+.btn-reset:hover { background-color: #7f8c8d; transform: translateY(-2px); }
+
+/* --- CONFIGURACIÓN PARA IMPRESORA --- */
+@media print {
+    .sidebar, .form-actions, .icon-add, .sistema-alerta {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    h1 {
+        color: black !important;
+        text-align: center;
+        border-bottom: 2px solid #000;
+    }
+
+    .form-grid, fieldset {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+    }
+}
