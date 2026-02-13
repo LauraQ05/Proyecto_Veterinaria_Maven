@@ -1,1 +1,1 @@
-<% response.sendRedirect("RegistroCompra.jsp"); %>
+<jsp:forward page="RegistroCompra.jsp" />

@@ -173,3 +173,70 @@ legend {
         box-shadow: none !important;
     }
 }
+/* --- Ajustes para los nuevos requerimientos --- */
+
+/* Estilo para el botón + (Verde) */
+.icon-add {
+    color: var(--success-color);
+    font-size: 1.5em;
+    transition: transform 0.2s;
+    vertical-align: middle;
+}
+
+.icon-add:hover {
+    transform: scale(1.2);
+    color: #219150;
+}
+
+/* Contenedor de artículos dinámicos */
+#contenedor-articulos {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.articulo-fila {
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    animation: fadeIn 0.5s ease-in; /* Animación suave al agregar */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo para los inputs de tipo fecha y número */
+input[type="date"], 
+input[type="number"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Resaltar campos obligatorios al fallar (Validación de navegador) */
+input:invalid:focus {
+    border: 2px solid #e74c3c;
+}
+
+/* Estilo para el campo "Detalles de entrega" que ocupa más espacio */
+.input-group.full-width {
+    grid-column: span 2;
+}
+
+/* Estilo del Datalist (Menú desplegable de artículos) */
+input[list] {
+    cursor: pointer;
+}
+
+/* Ocultar la sección de domicilio inicialmente (se activa con JS) */
+#campos-domicilio {
+    border: 2px solid var(--accent-color);
+    background-color: #fff;
+    margin-top: 15px;
+    transition: all 0.4s ease;
+}

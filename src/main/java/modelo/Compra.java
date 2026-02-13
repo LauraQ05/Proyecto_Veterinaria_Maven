@@ -1,20 +1,19 @@
 package modelo;
 
-/**
- * Entidad que representa una transacción de Compra en Pet Stock.
- * Cumple con los estándares de encapsulamiento para el patrón MVC.
- */
 public class Compra {
     private String cedula;
-    private double total;
+    private double subtotal;
+    private boolean domicilio;
 
-    // Constructor para inicializar la compra con los datos procesados
-    public Compra(String cedula, double total) {
+    public Compra(String cedula, double subtotal, boolean domicilio) {
         this.cedula = cedula;
-        this.total = total;
+        this.subtotal = subtotal;
+        this.domicilio = domicilio;
     }
 
-    // Métodos Getter para acceder a la información desde otros componentes
+    public double calcularTotalFinal() {
+        return domicilio ? subtotal + 10000 : subtotal;
+    }
+
     public String getCedula() { return cedula; }
-    public double getTotal() { return total; }
 }
